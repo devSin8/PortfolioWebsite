@@ -14,11 +14,13 @@ export default function EducationContent() {
       period: '2023',
       degree: '12th',
       institution: 'City Montessori School, Lucknow',
+      score: '93%',
     },
     {
       period: '2021',
       degree: '10th',
       institution: 'City Montessori School, Lucknow',
+      score: '98%',
     },
   ];
 
@@ -71,6 +73,11 @@ export default function EducationContent() {
             <p className="text-base sm:text-lg leading-relaxed">
               {edu.institution}
             </p>
+            {edu.score && (
+              <p className="text-sm sm:text-base text-accent/90 mt-1">
+                {edu.score}
+              </p>
+            )}
           </motion.div>
         ))}
       </div>

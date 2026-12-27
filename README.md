@@ -1,4 +1,4 @@
-# devSin8 Portfolio Website
+# Aditya Pandey Portfolio Website
 
 A sleek, minimal dark-mode portfolio website built with Next.js 14+ (App Router) and TailwindCSS.
 
