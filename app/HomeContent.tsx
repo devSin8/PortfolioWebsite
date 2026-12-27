@@ -1,9 +1,31 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 export default function HomeContent() {
+  const techStacks = [
+    {
+      category: 'Software Engineering Fundamentals',
+      level: 'Proficient',
+      items: ['OOP', 'Databases', 'SQL', 'Supabase', 'Firebase', 'APIs', 'Git'],
+    },
+    {
+      category: 'System Design',
+      level: 'Proficient',
+      items: ['HLD', 'LLD', 'Design Patterns', 'Caching', 'Load Balancing', 'Distributed Systems'],
+    },
+    {
+      category: 'Cloud and Architecture',
+      level: 'Familiar',
+      items: ['AWS', 'Microservices', 'Security', 'Deployment Architecture'],
+    },
+    {
+      category: 'Business and Solution Designs',
+      note: 'For future upskilling',
+      items: [],
+    },
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -15,29 +37,16 @@ export default function HomeContent() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-      >
-        <Link 
-          href="/"
-          className="inline-block text-xl sm:text-2xl font-semibold mb-6 text-accent hover:text-accent/80 transition-colors duration-200"
-        >
-          ← take me home
-        </Link>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
         className="space-y-4 leading-relaxed"
       >
+        <h1 className="text-xl sm:text-2xl font-semibold text-text">
+          Hi, I&apos;m <span className="text-accent">Aditya Pandey</span>
+        </h1>
         <p className="text-base sm:text-lg">
-          I'm <span className="text-accent">devSin8</span>, and among other things, I'm a developer.
+          I enjoy designing and building applications, with a growing interest in <span className="text-accent">software architecture</span> and <span className="text-accent">scalable system design</span>.
         </p>
         <p className="text-base sm:text-lg">
-          I enjoy creating and developing apps.
-        </p>
-        <p className="text-base sm:text-lg">
-          I'm currently learning and developing in <span className="text-accent">Java</span>, <span className="text-accent">C++</span>, <span className="text-accent">JavaScript</span>, <span className="text-accent">Next.js</span>, and <span className="text-accent">TypeScript</span>.
+          I&apos;m currently exploring <span className="text-accent">cloud computing</span> and <span className="text-accent">software architecture</span>, with a focus on <span className="text-accent">microservices</span> and <span className="text-accent">solution design</span>.
         </p>
       </motion.div>
 
@@ -48,101 +57,43 @@ export default function HomeContent() {
         className="space-y-6 mt-12"
       >
         <h2 className="text-xl sm:text-2xl font-semibold text-text mb-6">Tech Stack</h2>
-        
-        {/* Languages */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">Languages</h3>
-          <div className="flex flex-wrap gap-2">
-            {['C++', 'Java', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
-              >
-                {tech}
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
-        {/* Frameworks and Tools */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">Frameworks and Tools</h3>
-          <div className="flex flex-wrap gap-2">
-            {['React', 'Next.js', 'Tailwind CSS', 'Github'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.75 + index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
-              >
-                {tech}
-              </motion.div>
-            ))}
+        {techStacks.map((group, groupIndex) => (
+          <div key={group.category} className="space-y-3">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">
+                {group.category}
+              </h3>
+              {group.level && (
+                <span className="text-xs text-text/60 font-mono">
+                  ({group.level})
+                </span>
+              )}
+            </div>
+            {group.items.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((tech, index) => (
+                  <motion.div
+                    key={tech}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: 0.4 + groupIndex * 0.15 + index * 0.04 }}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
+                  >
+                    {tech}
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              group.note && (
+                <p className="text-sm text-text/70 font-mono">
+                  {group.note}
+                </p>
+              )
+            )}
           </div>
-        </div>
-
-        {/* Industrial Knowledge */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">Industrial Knowledge</h3>
-          <div className="flex flex-wrap gap-2">
-            {['Object Oriented Programing', 'Data Structure & Algorithm'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.95 + index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
-              >
-                {tech}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Engines */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">Engines</h3>
-          <div className="flex flex-wrap gap-2">
-            {['Unreal Engine 5', 'Godot Engine'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 1.1 + index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
-              >
-                {tech}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Other */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider">Other</h3>
-          <div className="flex flex-wrap gap-2">
-            {['Git & Github', 'Photo Editing'].map((tech, index) => (
-              <motion.div
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 1.2 + index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1.5 rounded-md border border-text/20 bg-background hover:border-accent/50 hover:text-accent transition-all duration-200 text-sm font-mono"
-              >
-                {tech}
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        ))}
       </motion.div>
     </motion.div>
   );
